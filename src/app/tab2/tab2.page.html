@@ -1,17 +1,86 @@
 <ion-header [translucent]="true">
-  <ion-toolbar>
+  <ion-toolbar color="primary">
     <ion-title>
-      Tab 2
+      🌱 Plant Monitoring
     </ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="toggleDarkMode()">
+        <ion-icon name="moon-outline" *ngIf="!isDarkMode"></ion-icon>
+        <ion-icon name="sunny-outline" *ngIf="isDarkMode"></ion-icon>
+      </ion-button>
+      <ion-button (click)="refreshPlants()">
+        <ion-icon name="refresh-outline" [class.spin]="isRefreshing"></ion-icon>
+      </ion-button>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
   <ion-header collapse="condense">
     <ion-toolbar>
-      <ion-title size="large">Tab 2</ion-title>
+      <ion-title size="large">Plant Monitoring</ion-title>
     </ion-toolbar>
   </ion-header>
 
-  <app-explore-container name="Tab 2 page"></app-explore-container>
+  <div class="header-bg">
+    <h1>Smart Plant Irrigation System</h1>
+    <p>Monitor soil conditions and water your plants</p>
+  </div>
+
+  <div class="plants-container">
+    <!-- Control Panel -->
+    <ion-card class="control-panel">
+      <ion-card-header>
+        <ion-card-title>
+          <ion-icon name="leaf" style="margin-right: 8px;"></ion-icon>
+          Irrigation Controls
+        </ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-button expand="block" color="primary" (click)="waterAllPlants()">
+          <ion-icon name="water" slot="start"></ion-icon>
+          Water All Plants
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Plants Grid -->
+    <div class="plants-grid">
+      <ion-card *ngFor="let plant of plants" class="plant-card">
+        <ion-card-header>
+          <ion-card-title class="plant-name">
+            <ion-icon name="leaf" style="margin-right: 8px; color: #2a9d8f;"></ion-icon>
+            {{ plant.name }}
+          </ion-card-title>
+        </ion-card-header>
+        
+        <ion-card-content>
+          <div class="plant-info">
+            <div class="info-item">
+              <ion-icon [name]="getMoistureIcon(plant.soilMoisture)" [color]="getMoistureColor(plant.soilMoisture)"></ion-icon>
+              <span class="label">Soil Moisture:</span>
+              <span class="value" [ngClass]="'value-' + getMoistureColor(plant.soilMoisture)">{{ plant.soilMoisture.toFixed(0) }}%</span>
+            </div>
+            
+            <div class="info-item">
+              <ion-icon name="flask" [color]="getPHColor(plant.soilPH)"></ion-icon>
+              <span class="label">Soil pH:</span>
+              <span class="value" [ngClass]="'value-' + getPHColor(plant.soilPH)">{{ plant.soilPH.toFixed(1) }}</span>
+            </div>
+            
+            <div class="info-item">
+              <ion-icon name="time" color="medium"></ion-icon>
+              <span class="label">Last Watered:</span>
+              <span class="value">{{ minutesSince(plant.lastWatered) }} min ago</span>
+            </div>
+          </div>
+          
+          <ion-button expand="block" color="primary" (click)="waterPlant(plant.id)" class="water-btn">
+            <ion-icon name="water" slot="start"></ion-icon>
+            Water {{ plant.name }}
+          </ion-button>
+        </ion-card-content>
+      </ion-card>
+    </div>
+  </div>
 </ion-content>

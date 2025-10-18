@@ -33,5 +33,117 @@
  */
 
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
-/* @import "@ionic/angular/css/palettes/dark.class.css"; */
-@import "@ionic/angular/css/palettes/dark.system.css";
+@import "@ionic/angular/css/palettes/dark.class.css";
+/* @import "@ionic/angular/css/palettes/dark.system.css"; */
+
+/* Custom dark mode styles */
+body.dark,
+html.dark {
+  --ion-color-primary: #2a9d8f;
+  --ion-color-primary-rgb: 42, 157, 143;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #21867a;
+  --ion-color-primary-tint: #38a99a;
+  
+  /* Override background colors */
+  --ion-background-color: #121212;
+  --ion-background-color-rgb: 18, 18, 24;
+  --ion-text-color: #ffffff;
+  --ion-text-color-rgb: 255, 255, 255;
+  
+  /* Card colors */
+  --ion-card-background: #1e1e1e;
+  --ion-item-background: #1e1e1e;
+  
+  /* Toolbar colors */
+  --ion-toolbar-background: #1e1e1e;
+  --ion-toolbar-color: #ffffff;
+  
+  /* Tab bar colors */
+  --ion-tab-bar-background: #1e1e1e;
+  --ion-tab-bar-color: #8c8c8c;
+  --ion-tab-bar-color-selected: #2a9d8f;
+  
+  /* Text color overrides */
+  --ion-color-step-550: #ffffff;
+  --ion-text-color-step-450: #ffffff;
+  --ion-color-dark: #ffffff;
+  --ion-color-dark-rgb: 255, 255, 255;
+}
+
+/* Button fixes for better dark mode support */
+body.dark ion-button {
+  --border-color: var(--ion-color-medium);
+  --color: var(--ion-color-primary-contrast);
+}
+
+body.dark ion-card {
+  --background: #1e1e1e !important;
+  --color: #ffffff !important;
+  background: #1e1e1e !important;
+  background-color: #1e1e1e !important;
+  border: 1px solid #333333 !important;
+}
+
+/* Force dark mode for all card classes */
+body.dark .status-card,
+body.dark .analysis-card,
+body.dark .charts-card {
+  background: #1e1e1e !important;
+  background-color: #1e1e1e !important;
+  --background: #1e1e1e !important;
+  --color: #ffffff !important;
+  color: #ffffff !important;
+}
+
+/* Additional fallback for any ion-card element */
+body.dark ion-card {
+  background: #1e1e1e !important;
+  background-color: #1e1e1e !important;
+  --background: #1e1e1e !important;
+  --color: #ffffff !important;
+  color: #ffffff !important;
+}
+
+body.dark ion-content {
+  --background: #121212;
+  --color: #ffffff;
+}
+
+/* Dark mode text overrides */
+body.dark ion-card-title,
+body.dark ion-card-header,
+body.dark h1, body.dark h2, body.dark h3, body.dark h4, body.dark h5, body.dark h6 {
+  color: #ffffff !important;
+}
+
+body.dark ion-card-content,
+body.dark p, body.dark span, body.dark div {
+  color: #e0e0e0 !important;
+}
+
+body.dark .label {
+  color: #e0e0e0 !important;
+}
+
+body.dark .value {
+  color: #ffffff !important;
+}
+
+/* Header button styling */
+ion-header ion-button {
+  --color: var(--ion-color-primary-contrast);
+  --background: transparent;
+  --border-radius: 50%;
+  --padding-start: 8px;
+  --padding-end: 8px;
+}
+
+ion-header ion-button:hover {
+  --background: rgba(255, 255, 255, 0.1);
+}
+
+body.dark ion-header ion-button:hover {
+  --background: rgba(255, 255, 255, 0.2);
+}

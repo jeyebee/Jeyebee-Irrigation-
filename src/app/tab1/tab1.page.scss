@@ -1,0 +1,555 @@
+// Import your original styles adapted for Ionic
+:host {
+  --background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+/* Dark mode host background override */
+body.dark :host {
+  --background: linear-gradient(135deg, #0f766e 0%, #115e59 100%);
+}
+
+ion-content {
+  --background: transparent;
+}
+
+/* Dark mode content background override */
+body.dark ion-content {
+  --background: #121212 !important;
+}
+
+.header-bg {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 20px;
+  border-radius: 0 0 20px 20px;
+  margin-bottom: 20px;
+}
+
+/* Dark mode override for header-bg */
+body.dark .header-bg {
+  background: linear-gradient(135deg, #0f766e 0%, #115e59 100%);
+  color: white;
+}
+
+.header-bg h1 {
+  color: white;
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+// Dashboard layout styles
+.hero-section {
+  text-align: center;
+  padding: 20px;
+  margin-bottom: 30px;
+  
+  h1 {
+    color: #333;
+    font-size: 28px;
+    margin-bottom: 10px;
+  }
+  
+  p {
+    color: #666;
+    font-size: 16px;
+  }
+}
+
+.status-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.status-value {
+  font-size: 32px;
+  font-weight: bold;
+  color: #2a9d8f;
+  margin-bottom: 10px;
+}
+
+.charts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.controls-section {
+  margin-top: 30px;
+  
+  ion-button {
+    margin-bottom: 15px;
+  }
+}
+
+.dashboard-container {
+  padding: 10px;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.status-card, .analysis-card, .charts-card {
+  background: white;
+  border-radius: 15px;
+  padding: 20px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+// Dark mode card background override with higher specificity
+body.dark .status-card, 
+body.dark .analysis-card, 
+body.dark .charts-card {
+  background: #1e1e1e !important;
+  background-color: #1e1e1e !important;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3) !important;
+  color: #ffffff !important;
+}
+
+// Additional ionic-specific overrides for actual card classes
+body.dark ion-card.status-card,
+body.dark ion-card.analysis-card,
+body.dark ion-card.charts-card {
+  --background: #1e1e1e !important;
+  --color: #ffffff !important;
+  background: #1e1e1e !important;
+  background-color: #1e1e1e !important;
+}
+
+.status-card:hover, .analysis-card:hover, .charts-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+}
+
+.status-card h3, .analysis-card h3, .charts-card h3 {
+  color: #333;
+  margin-bottom: 15px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.sensor-info {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 15px;
+}
+
+.info-item {
+  text-align: center;
+  padding: 15px;
+  background: #f8f9ff;
+  border-radius: 10px;
+  border-left: 4px solid;
+}
+
+.info-item.moisture { border-left-color: #3498db; }
+.info-item.temp { border-left-color: #e74c3c; }
+.info-item.ph { border-left-color: #f39c12; }
+.info-item.light { border-left-color: #9b59b6; }
+.info-item.humidity { border-left-color: #1abc9c; }
+
+.info-label {
+  font-size: 12px;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 5px;
+}
+
+.info-value {
+  font-size: 24px;
+  font-weight: bold;
+  color: #333;
+}
+
+.info-unit {
+  font-size: 14px;
+  color: #888;
+  margin-left: 2px;
+}
+
+.chart-container {
+  height: 300px;
+  position: relative;
+  margin-top: 15px;
+}
+
+canvas {
+  max-height: 100%;
+}
+
+.analysis-content {
+  margin-top: 15px;
+}
+
+.analysis-item {
+  padding: 15px;
+  background: #f8f9ff;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+.analysis-label {
+  font-size: 12px;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 5px;
+}
+
+.analysis-value {
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+}
+
+// Status-based styling
+.status-optimal {
+  border-left: 4px solid #27ae60 !important;
+  background: linear-gradient(to right, #ffffff, #ffffff) !important;
+}
+
+.status-watering {
+  border-left: 4px solid #3498db !important;
+  background: linear-gradient(to right, #e3f2fd, #ffffff) !important;
+}
+
+.status-standby {
+  border-left: 4px solid #f39c12 !important;
+  background: linear-gradient(to right, #fff8e1, #ffffff) !important;
+}
+
+.status-too-wet {
+  border-left: 4px solid #e74c3c !important;
+  background: linear-gradient(to right, #f39c12, #f39c12) !important;
+}
+
+// Controls section
+.controls-section {
+  margin-top: 30px;
+}
+
+.control-buttons {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.control-button {
+  --background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --border-radius: 12px;
+  height: 60px;
+  font-weight: 600;
+  text-transform: none;
+}
+
+.control-button.secondary {
+  --background: #f8f9fa;
+  --color: #333;
+  border: 2px solid #e0e0e0;
+}
+
+// Loading states
+.loading-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 15px;
+}
+
+// Dark mode support
+body.dark {
+  // Override host and content backgrounds for dark mode
+  ion-content {
+    --background: #121212 !important;
+  }
+  
+  .dashboard-container {
+    background: transparent;
+  }
+  
+  // Hero section dark mode
+  .hero-section {
+    h1 {
+      color: #ffffff !important;
+    }
+    
+    p {
+      color: #e0e0e0 !important;
+    }
+  }
+  
+  // Status value dark mode
+  .status-value {
+    color: #2a9d8f !important;
+  }
+  
+  // MAXIMUM SPECIFICITY for analysis card
+  ion-content ion-card.analysis-card {
+    background: #1e1e1e !important;
+    background-color: #1e1e1e !important;
+    --background: #1e1e1e !important;
+    --color: #ffffff !important;
+    --ion-card-background: #1e1e1e !important;
+    --ion-item-background: #1e1e1e !important;
+    border: 1px solid #333333 !important;
+  }
+  
+  .status-card, .analysis-card, .charts-card {
+    background: #1e1e1e !important;
+    background-color: #1e1e1e !important;
+    color: #ffffff !important;
+    border: 1px solid #333333;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    
+    &:hover {
+      background: #252525 !important;
+      background-color: #252525 !important;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+    }
+  }
+
+  // Even more specific selectors to override white backgrounds
+  ion-card.status-card,
+  ion-card.analysis-card, 
+  ion-card.charts-card {
+    background: #1e1e1e !important;
+    background-color: #1e1e1e !important;
+    --background: #1e1e1e !important;
+    color: #ffffff !important;
+    --color: #ffffff !important;
+    
+    h3 {
+      color: #ffffff !important;
+    }
+    
+    p, .info-value, .analysis-value {
+      color: #e0e0e0 !important;
+    }
+    
+    .info-label, .analysis-label {
+      color: #b0b0b0 !important;
+    }
+    
+    .info-unit {
+      color: #a0a0a0 !important;
+    }
+  }
+
+  .info-item, .analysis-item {
+    background: rgba(42, 157, 143, 0.15) !important;
+    background-color: rgba(42, 157, 143, 0.15) !important;
+    
+  }
+  
+  // Chart container dark mode
+  .chart-container {
+    background: #1e1e1e !important;
+    border: 1px solid #333333;
+  }
+  
+  // Status-based styling for dark mode
+  .status-optimal {
+    background: linear-gradient(to right, rgba(39, 174, 96, 0.1), rgba(30, 30, 30, 0.9)) !important;
+    border-left-color: #27ae60 !important;
+  }
+
+  .status-watering {
+    background: linear-gradient(to right, rgba(52, 152, 219, 0.1), rgba(30, 30, 30, 0.9)) !important;
+    border-left-color: #3498db !important;
+  }
+
+  .status-warning {
+    background: linear-gradient(to right, rgba(241, 196, 15, 0.1), rgba(30, 30, 30, 0.9)) !important;
+    border-left-color: #f1c40f !important;
+  }
+
+  .status-critical {
+    background: linear-gradient(to right, rgba(231, 76, 60, 0.1), rgba(30, 30, 30, 0.9)) !important;
+    border-left-color: #e74c3c !important;
+  }
+
+  // Ultimate override for stubborn white backgrounds
+  [class*="card"] {
+    background: #1e1e1e !important;
+    background-color: #1e1e1e !important;
+    --background: #1e1e1e !important;
+    color: #ffffff !important;
+    --color: #ffffff !important;
+  }
+
+  // Extremely specific overrides for analysis card
+  ion-card.analysis-card,
+  .analysis-card {
+    background: #1e1e1e !important;
+    background-color: #1e1e1e !important;
+    --background: #1e1e1e !important;
+    --color: #ffffff !important;
+    color: #ffffff !important;
+    --ion-card-background: #1e1e1e !important;
+    --ion-item-background: #1e1e1e !important;
+    border: 1px solid #333333 !important;
+  }
+
+  // Force all card headers and content to be dark
+  ion-card-header,
+  ion-card-content,
+  ion-card-title {
+    background: transparent !important;
+    background-color: transparent !important;
+    color: #ffffff !important;
+  }
+
+  // More specific overrides for card content
+  ion-card.analysis-card ion-card-content,
+  .analysis-card ion-card-content {
+    background: transparent !important;
+    background-color: transparent !important;
+    color: #ffffff !important;
+    --background: transparent !important;
+    --color: #ffffff !important;
+  }
+
+  // Force the specific card-content-md class
+  .card-content-md {
+    background: transparent !important;
+    background-color: transparent !important;
+    color: #ffffff !important;
+  }
+
+  // Specific overrides for analysis items and any nested elements
+  .analysis-item {
+    background: rgba(42, 157, 143, 0.15) !important;
+    background-color: rgba(42, 157, 143, 0.15) !important;
+    color: #ffffff !important;
+    
+    * {
+      color: inherit !important;
+    }
+    
+    strong {
+      color: #ffffff !important;
+    }
+  }
+
+  // Target the exact structure from your HTML
+  ion-card-content.md.card-content-md.hydrated {
+    background: transparent !important;
+    background-color: transparent !important;
+    color: #ffffff !important;
+    --background: transparent !important;
+    --color: #ffffff !important;
+  }
+
+  // Ensure all divs inside card content are properly styled
+  ion-card-content div {
+    background: inherit !important;
+    color: inherit !important;
+  }
+
+  // Additional safety net for any white backgrounds
+  * {
+    &[style*="background: white"],
+    &[style*="background-color: white"],
+    &[style*="background:#fff"],
+    &[style*="background-color:#fff"] {
+      background: #1e1e1e !important;
+      background-color: #1e1e1e !important;
+      color: #ffffff !important;
+    }
+  }
+
+  // Final nuclear option for any remaining ion-card white backgrounds
+  ion-card {
+    background: #1e1e1e !important;
+    background-color: #1e1e1e !important;
+    --background: #1e1e1e !important;
+    --color: #ffffff !important;
+    --ion-card-background: #1e1e1e !important;
+    border: 1px solid #333333 !important;
+    
+    &.analysis-card {
+      background: #1e1e1e !important;
+      background-color: #1e1e1e !important;
+      --background: #1e1e1e !important;
+      --color: #ffffff !important;
+    }
+  }
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .sensor-info {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  }
+  
+  .chart-container {
+    height: 250px;
+  }
+}
+
+// Navigation styling
+.navigation {
+  background: white;
+  padding: 15px;
+  border-radius: 15px;
+  margin-top: 20px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+// Dark mode navigation
+body.dark .navigation {
+  background: #1e1e1e !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3) !important;
+}
+
+.nav-links {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.nav-link {
+  --background: transparent;
+  --color: #667eea;
+  font-weight: 600;
+  text-transform: none;
+}
+
+.nav-link.active {
+  --background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --color: white;
+}
+
+// Spin animation for refresh button
+.spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
