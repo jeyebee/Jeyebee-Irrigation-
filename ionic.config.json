@@ -1,0 +1,7 @@
+{
+  "name": "jeyebes capstone",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

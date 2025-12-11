@@ -1,0 +1,229 @@
+.header-bg {
+  background: linear-gradient(135deg, #2a9d8f, #21867a);
+  color: white;
+  text-align: center;
+  padding: 2rem 1rem;
+  margin-bottom: 1rem;
+  
+  h1 {
+    margin: 0;
+    font-size: 1.8rem;
+    font-weight: 600;
+  }
+  
+  p {
+    margin: 0.5rem 0 0 0;
+    opacity: 0.9;
+    font-size: 1rem;
+  }
+}
+
+/* Dark mode override for header-bg */
+body.dark .header-bg {
+  background: linear-gradient(135deg, #0f766e, #115e59);
+  color: white;
+}
+
+.plants-container {
+  padding: 0 1rem 2rem 1rem;
+}
+
+.control-panel {
+  margin-bottom: 1.5rem;
+  
+  ion-card-title {
+    display: flex;
+    align-items: center;
+    color: #2a9d8f;
+  }
+  
+  ion-button {
+    margin-top: 0.5rem;
+    --border-radius: 12px;
+    font-weight: 600;
+  }
+}
+
+.plants-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.plant-card {
+  --border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+  }
+  
+  .plant-name {
+    display: flex;
+    align-items: center;
+    color: #2a9d8f;
+    font-size: 1.3rem;
+    margin-bottom: 0;
+  }
+}
+
+/* Dark mode for plant cards */
+body.dark .plant-card {
+  --background: #1e1e1e;
+  --color: #ffffff;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  border: 1px solid #333333;
+  
+  &:hover {
+    box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+  }
+  
+  .plant-name {
+    color: #2a9d8f;
+  }
+}
+
+.plant-info {
+  margin: 1rem 0;
+  
+  .info-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.8rem;
+    padding: 0.5rem;
+    background: rgba(42, 157, 143, 0.05);
+    border-radius: 8px;
+    border-left: 3px solid var(--ion-color-primary);
+    
+    ion-icon {
+      margin-right: 0.75rem;
+      font-size: 1.2rem;
+    }
+    
+    .label {
+      font-weight: 500;
+      color: var(--ion-color-dark);
+      margin-right: 0.5rem;
+      flex-grow: 1;
+    }
+    
+    .value {
+      font-weight: 600;
+      font-size: 1.1rem;
+      
+      &.value-success {
+        color: var(--ion-color-success);
+      }
+      
+      &.value-warning {
+        color: var(--ion-color-warning);
+      }
+      
+      &.value-danger {
+        color: var(--ion-color-danger);
+      }
+    }
+  }
+}
+
+/* Dark mode for plant info */
+body.dark .plant-info .info-item {
+  background: rgba(42, 157, 143, 0.15);
+  border-left-color: #2a9d8f;
+  
+  .label {
+    color: #e0e0e0 !important;
+  }
+  
+  .value {
+    color: #ffffff !important;
+    
+    &.value-success {
+      color: #2dd55b !important;
+    }
+    
+    &.value-warning {
+      color: #ffc409 !important;
+    }
+    
+    &.value-danger {
+      color: #c5000f !important;
+    }
+  }
+}
+
+/* Fix control panel in dark mode */
+body.dark .control-panel {
+  ion-card-title {
+    color: #2a9d8f !important;
+  }
+}
+
+.water-btn {
+  margin-top: 1rem;
+  --border-radius: 8px;
+  --background: #2a9d8f;
+  --background-hover: #21867a;
+  font-weight: 600;
+  
+  &:hover {
+    --background: #21867a;
+  }
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .plants-grid {
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+  }
+  
+  .header-bg {
+    padding: 1.5rem 1rem;
+    
+    h1 {
+      font-size: 1.5rem;
+    }
+  }
+  
+  .plant-card {
+    margin: 0;
+  }
+}
+
+// Dark mode support
+ion-content {
+  --background: #f8f9fa;
+}
+
+@media (prefers-color-scheme: dark) {
+  .header-bg {
+    background: linear-gradient(135deg, #0f766e, #115e59);
+  }
+  
+  .plant-info .info-item {
+    background: rgba(255, 255, 255, 0.05);
+    border-left-color: var(--ion-color-primary);
+  }
+  
+  ion-content {
+    --background: #1a1a1a;
+  }
+}
+
+// Spin animation for refresh button
+.spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}

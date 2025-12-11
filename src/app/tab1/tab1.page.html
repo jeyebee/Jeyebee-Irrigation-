@@ -1,0 +1,145 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>
+      🌱 Smart Irrigation Dashboard
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="toggleDarkMode()">
+        <ion-icon name="moon-outline" *ngIf="!isDarkMode"></ion-icon>
+        <ion-icon name="sunny-outline" *ngIf="isDarkMode"></ion-icon>
+      </ion-button>
+      <ion-button (click)="toggleAutoRefresh()">
+        <ion-icon name="refresh-outline" [class.spin]="autoRefresh"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">🌱 Smart Irrigation</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <div class="dashboard-container">
+    <!-- Hero Section -->
+    <div class="hero-section">
+      <h1>Smart Irrigation Monitoring Dashboard</h1>
+      <p>AI-based system for tracking soil, weather, and plant conditions</p>
+    </div>
+
+    <!-- Status Cards Grid -->
+    <div class="status-grid">
+      <ion-card [class]="'status-card ' + getCardClass('moisture')">
+        <ion-card-header>
+          <ion-card-title>🌍 Soil Moisture</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <div class="status-value">{{sensorData.moisture}}%</div>
+          <ion-note>Ideal range: 40-70%</ion-note>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card [class]="'status-card ' + getCardClass('rain')">
+        <ion-card-header>
+          <ion-card-title>🌧️ Rain Forecast</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <div class="status-value">{{sensorData.rain}}</div>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card [class]="'status-card ' + getCardClass('temp')">
+        <ion-card-header>
+          <ion-card-title>🌡️ Temperature</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <div class="status-value">{{sensorData.temp}} °C</div>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card [class]="'status-card ' + getCardClass('humidity')">
+        <ion-card-header>
+          <ion-card-title>💧 Humidity</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <div class="status-value">{{sensorData.humidity}}%</div>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card [class]="'status-card ' + getCardClass('ph')">
+        <ion-card-header>
+          <ion-card-title>🧪 Soil pH</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <div class="status-value">{{sensorData.ph}}</div>
+          <ion-note>Ideal: 6.0 - 7.5</ion-note>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card [class]="'status-card ' + getCardClass('status')">
+        <ion-card-header>
+          <ion-card-title>💦 Irrigation Status</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <div class="status-value">{{irrigationStatus}}</div>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <!-- Analysis Section -->
+    <ion-card class="analysis-card">
+      <ion-card-header>
+        <ion-card-title>📊 System Analysis</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <div class="analysis-item">
+          <strong>Decision:</strong> {{analysis.decision}}
+        </div>
+        <div class="analysis-item">
+          <strong>Condition:</strong> {{analysis.condition}}
+        </div>
+        <div class="analysis-item">
+          <strong>Last Irrigation:</strong> {{analysis.lastIrrigation}}
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Charts Section -->
+    <ion-card class="charts-card">
+      <ion-card-header>
+        <ion-card-title>📈 Data Visualizations</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <div class="charts-grid">
+          <div class="chart-container">
+            <h3>Soil Moisture Distribution</h3>
+            <canvas #pieChart id="pieChart"></canvas>
+          </div>
+          <div class="chart-container">
+            <h3>Weather Parameters</h3>
+            <canvas #barChart id="barChart"></canvas>
+          </div>
+          <div class="chart-container">
+            <h3>Soil Moisture Over Time</h3>
+            <canvas #lineChart id="lineChart"></canvas>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Controls -->
+    <div class="controls-section">
+      <ion-button expand="block" (click)="refreshData()" [disabled]="isLoading">
+        <ion-icon name="refresh-outline" slot="start"></ion-icon>
+        {{isLoading ? 'Loading...' : 'Refresh Data'}}
+      </ion-button>
+      
+      <ion-item>
+        <ion-checkbox [(ngModel)]="autoRefresh" (ionChange)="toggleAutoRefresh()"></ion-checkbox>
+        <ion-label class="ion-margin-start">Auto-refresh every 10 seconds</ion-label>
+      </ion-item>
+    </div>
+  </div>
+</ion-content>
